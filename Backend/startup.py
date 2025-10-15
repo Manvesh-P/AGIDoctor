@@ -5,8 +5,6 @@ import base64
 from google import generativeai as genai
 
 
-gemini_api_key = 'AIzaSyDThBJV3CPY9AElQCYkrfMwC2dvYq2Ca1U'
-openai_api_key = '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'
 # client = OpenAI(api_key=gemini_api_key)
 # client = genai.configure(api_key=gemini_api_key)
 
@@ -74,7 +72,7 @@ def extract_text_from_images(image_path: str, model_name: str = 'PP-OCRv5'):
     if 'gemini' in model_name:
         final_prompt = \
             prompt_one + '\n Task: Extract the tabular data from this file with data %s.' % (open(image_path, mode='rb').read())
-        genai.configure(api_key=gemini_api_key)
+        genai.configure(api_key="<gemini_api_key>")
         _model = genai.GenerativeModel(model_name)
         _response = _model.generate_content(
             final_prompt
@@ -82,7 +80,7 @@ def extract_text_from_images(image_path: str, model_name: str = 'PP-OCRv5'):
         return _response.text
     
     elif 'gpt' in model_name:
-        _client = OpenAI(api_key=openai_api_key)
+        _client = OpenAI(api_key="<openai_api_key>")
         _response = _client.chat.completions.create(
             model=model_name, 
             messages=[
